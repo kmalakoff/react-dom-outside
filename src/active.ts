@@ -1,6 +1,6 @@
 import React from 'react';
 import { useEvent } from 'react-dom-event';
-import { getElementRef, useComposedRefs } from './lib/composeRefs.ts';
+import { getElementRef, useComposedRefs } from './lib/compose-refs.ts';
 import type { ActiveChildProps, ActiveProps } from './types.ts';
 
 const { Children, cloneElement, Fragment, useRef, useState } = React;

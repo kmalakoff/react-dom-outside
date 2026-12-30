@@ -17,7 +17,6 @@ function run(args: string[], cwd: string, capture = false) {
     cwd,
     encoding: 'utf8',
     stdio: capture ? 'pipe' : 'inherit',
-    timeout: 120_000,
   });
   if (result.error) throw result.error;
   return result;

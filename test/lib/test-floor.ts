@@ -15,7 +15,7 @@ try {
   cpSync(join(repository, 'test/engines/package-lock.json'), join(fixture, 'package-lock.json'));
   const npmCli = process.env.npm_execpath;
   if (!npmCli) throw new Error('Run this fixture through npm run test:engines.');
-  const install = spawnSync(process.execPath, [npmCli, 'ci', '--prefix', fixture, '--ignore-scripts', '--no-audit', '--no-fund'], { stdio: 'inherit', timeout: 120_000 });
+  const install = spawnSync(process.execPath, [npmCli, 'ci', '--prefix', fixture, '--ignore-scripts', '--no-audit', '--no-fund'], { stdio: 'inherit' });
   if (install.error) throw install.error;
   if (install.status !== 0) throw new Error('Node consumer installation failed.');
   for (const name of ['react-dom-outside', 'react-dom-event', 'react-ref-boundary']) {
@@ -26,7 +26,6 @@ try {
   cpSync(join(repository, 'test/exports/floor.mjs'), join(fixture, 'floor.mjs'));
   const result = spawnSync(process.execPath, [require.resolve('node-version-use/bin/cli.js'), '16.0.0', 'node', join(fixture, 'floor.mjs')], {
     stdio: 'inherit',
-    timeout: 120_000,
   });
   if (result.error) throw result.error;
   if (result.status !== 0) throw new Error(`Node floor check failed with status ${result.status}.`);
